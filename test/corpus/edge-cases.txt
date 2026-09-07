@@ -108,9 +108,9 @@ Empty object with comments
     (comment)))
 
 ==================
-Array with only trailing comma
-==================
+Array with only a comma
 :error
+==================
 
 [,]
 
