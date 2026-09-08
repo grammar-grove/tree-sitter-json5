@@ -1,23 +1,31 @@
 # tree-sitter-json5-orchard
 
-This is a [tree-sitter](https://tree-sitter.github.io/) grammar for
-[JSON5](https://json5.org/), a superset of JSON that also allows comments and
-trailing commas (a form commonly known as "JSONC").
+[![crates][crates]](https://crates.io/crates/tree-sitter-json5-orchard)
+[![pypi][pypi]](https://pypi.org/project/tree-sitter-json5-orchard)
+[![npm][npm]](https://www.npmjs.com/package/tree-sitter-json5-orchard)
+
+This is a tree-sitter grammar for JSON5.
 
 ### Using it
 
-Unlike many grammar repositories, this one does not track generated files.
-After cloning, run `tree-sitter generate` to produce the parser; run
-`tree-sitter init` as well if you want to use it via language bindings.
+You can obtain this parser in various formats:
+* as an archive from [the Releases page](/grammar-orchard/tree-sitter-json5-orchard/releases), which contains all the generated files (bindings, parser code)
+* as a Rust crate: `cargo add tree-sitter-json5-orchard`
+* as a Python package: `pip install tree-sitter-json5-orchard`
+* as an NPM package: `npm install tree-sitter-json5-orchard`
 
 ### Contributing
 
 Contributions are welcome, so are co-maintainers.
 
+Unlike many grammar repositories, this one does not track generated files.
+After cloning this repository, you'll need to run `tree-sitter generate` to obtain the parser.
+If you want to use it via bindings, you'll also need to run `tree-sitter init`.
+
 ### Origin
 
-Forked from [`Joakker/tree-sitter-json5`](https://github.com/Joakker/tree-sitter-json5)
-to [ease the use of and collaboration on this grammar](https://codeberg.org/grammar-orchard#for-contributors).
-The grammar rules are unchanged; the fork drops the TypeScript authoring toolchain so
-that a single `grammar.js` is the source of truth. Licensed under MIT (original grammar
-© 2021 Joaquín Andrés León Ulloa).
+This project was forked from https://github.com/Joakker/tree-sitter-json5, to [ease the use of and collaboration on this grammar](https://codeberg.org/grammar-orchard#for-contributors).
+
+[crates]: https://img.shields.io/crates/v/tree-sitter-json5-orchard?logo=rust
+[pypi]: https://img.shields.io/pypi/v/tree-sitter-json5-orchard?logo=pypi&logoColor=ffd242
+[npm]: https://img.shields.io/npm/v/tree-sitter-json5-orchard?logo=npm
