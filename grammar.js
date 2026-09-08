@@ -17,7 +17,7 @@ function repChoice(...args) {
   return repeat(choice(...args));
 }
 
-module.exports = grammar({
+export default grammar({
   name: "json5_orchard",
 
   extras: ($) => [$.comment, /\s/],
