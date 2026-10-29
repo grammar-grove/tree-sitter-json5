@@ -25,7 +25,8 @@
     ],
     "links": {
       "repository": "https://codeberg.org/grammar-orchard/tree-sitter-json5-orchard",
-      "upstream": "https://github.com/Joakker/tree-sitter-json5"
+      "upstream": "https://github.com/Joakker/tree-sitter-json5",
+      "github_mirror": "https://github.com/grammar-orchard/tree-sitter-json5-orchard"
     }
   },
   "bindings": {
