@@ -1,0 +1,105 @@
+==================
+Reserved words as keys
+==================
+
+{null: 1, true: 2, false: 3, Infinity: 4, NaN: 5}
+
+---
+
+(file
+  (object
+    (member
+      (identifier)
+      (number))
+    (member
+      (identifier)
+      (number))
+    (member
+      (identifier)
+      (number))
+    (member
+      (identifier)
+      (number))
+    (member
+      (identifier)
+      (number))))
+
+==================
+Identifier keys with escapes and combining marks
+==================
+
+{sig\u03A3ma: 1, á: 2, x‌y: 3}
+
+---
+
+(file
+  (object
+    (member
+      (identifier)
+      (number))
+    (member
+      (identifier)
+      (number))
+    (member
+      (identifier)
+      (number))))
+
+==================
+Any character may be escaped
+==================
+
+'\a\0\'\z'
+
+---
+
+(file
+  (string))
+
+==================
+Line continuation with a carriage return
+==================
+
+'a\
+b'
+
+---
+
+(file
+  (string))
+
+==================
+Unicode whitespace
+==================
+
+{ a:  1﻿}
+
+---
+
+(file
+  (object
+    (member
+      (identifier)
+      (number))))
+
+==================
+A string cannot hold a bare newline
+:error
+==================
+
+"a
+b"
+
+---
+
+(file)
+
+==================
+A lone decimal point is not a number
+:error
+==================
+
+.
+
+---
+
+(file)

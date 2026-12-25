@@ -18,9 +18,10 @@ function repChoice(...args) {
 }
 
 export default grammar({
-  name: "json5_orchard",
+  name: "json5",
 
-  extras: ($) => [$.comment, /\s/],
+  // JSON5 counts every Unicode space, the line and paragraph separators and the BOM as whitespace. ~keep
+  extras: ($) => [$.comment, /[\s\p{Zs}\u2028\u2029\uFEFF]/],
   inline: ($) => [$.name],
 
   rules: {
@@ -28,16 +29,24 @@ export default grammar({
 
     comment: (_) =>
       token(choice(
-        seq("//", /[^\n]*/),
+        seq("//", /[^\n\r\u2028\u2029]*/),
         seq("/*", /([^*]|\*+[^/*])*\*+/, "/"),
       )),
 
     object: ($) => seq("{", commaSep($.member), "}"),
     member: ($) => seq(field("name", $.name), ":", field("value", $._value)),
-    name: ($) => choice($.string, $.identifier),
+    name: ($) =>
+      choice(
+        $.string,
+        $.identifier,
+        // Reserved words are valid keys. ~keep
+        alias(choice("null", "true", "false", "Infinity", "NaN"), $.identifier),
+      ),
     identifier: (_) => {
-      const identifier_start = /[\$_\p{L}]/u;
-      const identifier_part = choice(identifier_start, /[0-9]/);
+      // ECMAScript 5.1 IdentifierName, escapes included. ~keep
+      const unicode_escape = /\\u[0-9a-fA-F]{4}/;
+      const identifier_start = choice(/[$_\p{L}\p{Nl}]/, unicode_escape);
+      const identifier_part = choice(identifier_start, /[\p{Mn}\p{Mc}\p{Nd}\p{Pc}\u200C\u200D]/);
       return token(seq(identifier_start, repeat(identifier_part)));
     },
 
@@ -47,17 +56,17 @@ export default grammar({
       const escape_sequence = seq(
         "\\",
         choice(
-          /["'\\/bfnrtv]/,
+          /[^1-9xu\r\n\u2028\u2029]/, // Any other character stands for itself
           /u[0-9a-fA-F]{4}/,
           /x[0-9a-fA-F]{2}/,
-          /\r?\n/, // Line continuation
+          /\r\n|[\n\r\u2028\u2029]/, // Line continuation
         ),
       );
       const double_quote = seq(
         '"',
         repChoice(
           escape_sequence,
-          /[^"\\]+/,
+          /[^"\\\n\r]+/,
         ),
         '"',
       );
@@ -65,7 +74,7 @@ export default grammar({
         "'",
         repChoice(
           escape_sequence,
-          /[^'\\]+/,
+          /[^'\\\n\r]+/,
         ),
         "'",
       );
@@ -81,7 +90,7 @@ export default grammar({
       const int_literal = choice("0", seq(/[1-9]/, repeat(dec_digit)));
       const dec_literal = choice(
         seq(int_literal, ".", repeat(dec_digit), optional(exp_part)),
-        seq(".", repeat(dec_digit), optional(exp_part)),
+        seq(".", repeat1(dec_digit), optional(exp_part)),
         seq(int_literal, optional(exp_part)),
       );
 
