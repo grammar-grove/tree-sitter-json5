@@ -27,11 +27,7 @@ export default grammar({
   rules: {
     file: ($) => $._value,
 
-    comment: (_) =>
-      token(choice(
-        seq("//", /[^\n\r\u2028\u2029]*/),
-        seq("/*", /([^*]|\*+[^/*])*\*+/, "/"),
-      )),
+    comment: (_) => token(choice(seq("//", /[^\n\r\u2028\u2029]*/), seq("/*", /([^*]|\*+[^/*])*\*+/, "/"))),
 
     object: ($) => seq("{", commaSep($.member), "}"),
     member: ($) => seq(field("name", $.name), ":", field("value", $._value)),
@@ -62,22 +58,8 @@ export default grammar({
           /\r\n|[\n\r\u2028\u2029]/, // Line continuation
         ),
       );
-      const double_quote = seq(
-        '"',
-        repChoice(
-          escape_sequence,
-          /[^"\\\n\r]+/,
-        ),
-        '"',
-      );
-      const single_quote = seq(
-        "'",
-        repChoice(
-          escape_sequence,
-          /[^'\\\n\r]+/,
-        ),
-        "'",
-      );
+      const double_quote = seq('"', repChoice(escape_sequence, /[^"\\\n\r]+/), '"');
+      const single_quote = seq("'", repChoice(escape_sequence, /[^'\\\n\r]+/), "'");
       return token(choice(double_quote, single_quote));
     },
 
@@ -94,16 +76,13 @@ export default grammar({
         seq(int_literal, optional(exp_part)),
       );
 
-      return token(
-        seq(/[+-]?/, choice(hex_int, dec_literal, "Infinity", "NaN")),
-      );
+      return token(seq(/[+-]?/, choice(hex_int, dec_literal, "Infinity", "NaN")));
     },
 
     null: (_) => "null",
     true: (_) => "true",
     false: (_) => "false",
 
-    _value: ($) =>
-      choice($.object, $.array, $.number, $.string, $.null, $.true, $.false),
+    _value: ($) => choice($.object, $.array, $.number, $.string, $.null, $.true, $.false),
   },
 });

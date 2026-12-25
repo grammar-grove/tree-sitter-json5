@@ -1,25 +1,14 @@
-# Tree-sitter generated files
-src/parser.c
-src/*.json
-src/tree_sitter/*
-
-# Rust artifacts
-target/
-Cargo.lock
-
-# Node artifacts
-build/
-prebuilds/
 node_modules/
-package-lock.json
-
-# C artifacts
-*.a
+build/
+tmp/
+__pycache__/
 *.so
-*.so.*
 *.dylib
 *.dll
-
-# misc
-*.swp
-example-file.json5
+*.o
+*.obj
+*.wasm
+*.log
+log.html
+.DS_Store
+/poly.local.toml
